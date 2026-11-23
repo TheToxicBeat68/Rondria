@@ -609,6 +609,40 @@ footer.editor-note{border-top:none;margin-top:3.5rem;padding-top:2.4rem;backgrou
 .lv-res dt:first-of-type,.lv-res dd:first-of-type{border-top:0;padding-top:0}
 .lv-res dt{font-family:var(--font-display);font-weight:600;color:var(--ink)}
 @media print{.lv-res dt,.lv-res dd{break-inside:avoid}}
+
+.attr-rules{margin:0 0 2.2rem}
+.attr-rules .panel-body p{margin:0}
+.attr-rules .panel-body p.attr-example{margin:1rem 0 0}
+.die-steps{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:1rem 0 0;padding:0;
+  border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong)}
+.die-steps li{position:relative;text-align:center;padding:.55rem .2rem .5rem}
+.die-steps li+li{border-left:1px dotted var(--line-strong)}
+.die-steps b{display:block;font-family:var(--font-display);font-weight:700;font-size:1.35rem;line-height:1.1;color:var(--ink)}
+.die-steps span{display:block;font-size:.9rem;line-height:1.3;color:var(--ink-faint)}
+.die-steps li:first-child b{color:var(--ink-faint)}
+.der-table{border-collapse:collapse;margin:1.2rem 0 0;width:100%;max-width:26rem;font-variant-numeric:lining-nums tabular-nums}
+.der-table caption{caption-side:bottom;text-align:left;padding:.6rem 0 0;font-size:.92rem;line-height:1.4;color:var(--ink-faint)}
+.der-table th,.der-table td{padding:.34rem 0;text-align:center;font-size:1rem;line-height:1.2}
+.der-table thead th{font-family:var(--font-display);font-style:italic;font-weight:700;color:var(--rubric);border-bottom:1.5px solid var(--rubric)}
+.der-table tbody th{font-family:var(--font-display);font-style:italic;font-weight:700;color:var(--rubric);border-right:1.5px solid var(--rubric);padding-right:.5rem;width:3.2rem}
+.der-table td{color:var(--ink);border-bottom:1px dotted var(--line)}
+.der-table tbody tr:last-child td{border-bottom:0}
+.der-table td.dl1{background:rgba(var(--rgb-rub),.03)}
+.der-table td.dl2{background:rgba(var(--rgb-rub),.07)}
+.der-table td.dl3{background:rgba(var(--rgb-rub),.11)}
+.der-table td.dl4{background:rgba(var(--rgb-rub),.16)}
+.der-table td.dl5{background:rgba(var(--rgb-rub),.21)}
+.der-table td.dl6{background:rgba(var(--rgb-rub),.27);font-weight:700}
+.attr-list-head{margin:0 0 1rem;font-family:var(--font-body);font-weight:400;font-style:normal;font-size:1.2rem;
+  font-variant-caps:small-caps;letter-spacing:.06em;color:var(--rubric)}
+@media (max-width:480px){
+  .die-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .die-steps li:nth-child(3n+1){border-left:0}
+  .die-steps li:nth-child(n+4){border-top:1px dotted var(--line-strong)}
+  .der-table th,.der-table td{font-size:.95rem}
+  .der-table tbody th{width:2.6rem;padding-right:.35rem}
+}
+@media print{.attr-rules .panel-item,.der-table{break-inside:avoid}}
 @media screen{.wz-panel{background-color:var(--vellum);background-image:linear-gradient(rgba(var(--rgb-hi3),.42),rgba(var(--rgb-hi3),.42)),var(--tex-fine);background-size:auto,512px 512px;background-blend-mode:normal,multiply;border:1px solid rgba(var(--rgb-ink2),.28);border-radius:2px;box-shadow:0 1px 1px rgba(70,45,20,.12),0 10px 24px -14px rgba(70,45,20,.55),inset 0 0 36px rgba(150,104,48,.16)}}
 @media screen{.wz-charter{background-color:var(--vellum);background-image:linear-gradient(rgba(var(--rgb-hi3),.42),rgba(var(--rgb-hi3),.42)),var(--tex-fine);background-size:auto,512px 512px;background-blend-mode:normal,multiply;border:1px solid rgba(var(--rgb-ink2),.28);border-radius:2px;box-shadow:0 1px 1px rgba(70,45,20,.12),0 10px 24px -14px rgba(70,45,20,.55),inset 0 0 44px rgba(150,104,48,.16)}}
 .wz-input{background-color:rgba(var(--rgb-hi),.62);border:1px solid rgba(var(--rgb-ink2),.36);border-radius:2px;color:var(--ink)}
@@ -824,6 +858,8 @@ select.wz-input{color:var(--ink)}
 .wz-die:focus-visible{outline:2px solid var(--rubric);outline-offset:1px}
 .wz-derived{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem 1.2rem;margin:1.4rem 0 0;padding:1.1rem 0 0;border-top:3px double rgba(var(--rgb-ink6),.32)}
 .wz-derived h4{grid-column:1/-1;margin:0;font-family:var(--font-display);font-weight:700;font-size:1.2rem;color:var(--ink)}
+.wz-der-rule{grid-column:1/-1;margin:-.35rem 0 .15rem;font-size:.98rem;line-height:1.45;color:var(--ink-faint);max-width:62ch}
+.wz-attr-reset{font-style:normal;color:var(--ink);border-left:3px solid var(--rubric);padding:.1rem 0 .1rem .8rem}
 .wz-der{min-width:0}
 .wz-der b{display:block;font-family:var(--font-display);font-weight:700;font-size:1.08rem;line-height:1.2;color:var(--ink)}
 .wz-der b em{font-style:normal;color:var(--rubric);margin-left:.3rem}
@@ -1041,7 +1077,7 @@ select.wz-input{color:var(--ink)}
         <div class="acc-item">
           <button class="acc-trigger"><span>Welche Ressourcen begrenzen die Erstellung?</span><span class="plus">+</span></button>
           <div class="acc-panel"><div class="acc-panel-inner">
-            Im laufe der erstellung werdet ihr 10 Punkte in den 6 Hauptattributen verteilen müssen.  <strong>Intelligenz</strong>, <strong>Agilität</strong>, <strong>Körperkraft</strong>, <strong>Geschicklichekit</strong>, <strong>Belastbarkeit</strong> und <strong>Charme</strong>. Diese sind weiter unten auch einmal aufgelistet und beschrieben. Unteranderem müsst ihr für jeden Boni den ihr euch gebt ein Mali nehmen und für jeden Mali bekommt ihr einen Boni
+            Jeder Charakter hat 12 Attributspunkte. 6 davon sind automatisch vergeben, denn jedes der 6 Hauptattribute startet mit einem w4, die übrigen 6 verteilt ihr selbst. Die Hauptattribute sind <strong>Intelligenz</strong>, <strong>Agilität</strong>, <strong>Körperkraft</strong>, <strong>Geschicklichkeit</strong>, <strong>Belastbarkeit</strong> und <strong>Charme</strong>. Diese sind weiter unten auch einmal aufgelistet und beschrieben. Unteranderem müsst ihr für jeden Boni den ihr euch gebt ein Mali nehmen und für jeden Mali bekommt ihr einen Boni
           </div></div>
         </div>
       </div>
@@ -1058,7 +1094,7 @@ select.wz-input{color:var(--ink)}
         </div>
         <div class="step">
           <div class="num">II</div>
-          <div><h3>Attribute verteilen</h3><p>Wie schon erwähnt bekommt ihr 10 punkte für eure Hauptattribute und aus diesen 6 Hauptattributen bilden sich die 6 Nebenattribute.</p></div>
+          <div><h3>Attribute verteilen</h3><p>Wie schon erwähnt habt ihr 12 Attributspunkte: 6 stecken schon als w4 in euren Hauptattributen, die übrigen 6 verteilt ihr frei. Aus den 6 Hauptattributen bilden sich die 6 Nebenattribute, jeweils als abgerundeter Durchschnitt der beiden Nachbarn.</p></div>
         </div>
         <div class="step">
           <div class="num">III</div>
@@ -1412,7 +1448,43 @@ src="data:image/webp;base64,UklGRvQcAQBXRUJQVlA4WAoAAAAQAAAA3wEAKwMAQUxQSElPAAAB
     <section class="block" id="attribute">
       <span class="placeholder-tag">Schritt 1</span>
       <h2>Attribute</h2>
-      <p class="lede">Hier findes du jedes Attribut mit Name und Kurzbeschreibung.</p>
+      <p class="lede">Hier steht, wie du deine Attributspunkte verteilst und wie sich die Nebenattribute ergeben. Darunter findest du jedes Attribut mit Name und Kurzbeschreibung.</p>
+      <div class="panel-list attr-rules">
+        <div class="panel-item">
+          <h3 class="panel-title">12 Attributspunkte</h3>
+          <div class="panel-body">
+            <p>Jeder Charakter startet mit <strong>12 Attributspunkten</strong>. 6 davon sind schon vergeben, denn jedes der sechs Hauptattribute beginnt mit einem <strong>w4</strong>. Die übrigen <strong>6 Punkte</strong> verteilst du frei. Jeder Punkt hebt ein Hauptattribut um eine Würfelstufe:</p>
+            <ol class="die-steps" aria-label="Würfelstufen und was sie ab w4 kosten">
+              <li><b>w4</b><span>Start</span></li>
+              <li><b>w6</b><span>1 Punkt</span></li>
+              <li><b>w8</b><span>2 Punkte</span></li>
+              <li><b>w10</b><span>3 Punkte</span></li>
+              <li><b>w12</b><span>4 Punkte</span></li>
+              <li><b>w20</b><span>5 Punkte</span></li>
+            </ol>
+            <p class="attr-example"><strong>Beispiel:</strong> Charme auf w10 kostet 3 Punkte, Intelligenz auf w8 noch 2, Belastbarkeit auf w6 den letzten. Alle anderen Hauptattribute bleiben bei w4.</p>
+          </div>
+        </div>
+        <div class="panel-item">
+          <h3 class="panel-title">Nebenattribute</h3>
+          <div class="panel-body">
+            <p>Jedes Nebenattribut liegt zwischen zwei Hauptattributen. Sein Würfel ist der <strong>Durchschnitt der beiden Würfelstufen, abgerundet</strong>. Mit w10 und w10 bekommt es also einen w10, mit w10 und w8 nur einen w8, genau wie mit w10 und w6.</p>
+            <table class="der-table">
+              <caption>Nachschlagen: den Würfel des einen Nachbarn in der Zeile suchen, den des anderen in der Spalte.</caption>
+              <thead><tr><td></td><th scope="col">w4</th><th scope="col">w6</th><th scope="col">w8</th><th scope="col">w10</th><th scope="col">w12</th><th scope="col">w20</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">w4</th><td class="dl1">w4</td><td class="dl1">w4</td><td class="dl2">w6</td><td class="dl2">w6</td><td class="dl3">w8</td><td class="dl3">w8</td></tr>
+                <tr><th scope="row">w6</th><td class="dl1">w4</td><td class="dl2">w6</td><td class="dl2">w6</td><td class="dl3">w8</td><td class="dl3">w8</td><td class="dl4">w10</td></tr>
+                <tr><th scope="row">w8</th><td class="dl2">w6</td><td class="dl2">w6</td><td class="dl3">w8</td><td class="dl3">w8</td><td class="dl4">w10</td><td class="dl4">w10</td></tr>
+                <tr><th scope="row">w10</th><td class="dl2">w6</td><td class="dl3">w8</td><td class="dl3">w8</td><td class="dl4">w10</td><td class="dl4">w10</td><td class="dl5">w12</td></tr>
+                <tr><th scope="row">w12</th><td class="dl3">w8</td><td class="dl3">w8</td><td class="dl4">w10</td><td class="dl4">w10</td><td class="dl5">w12</td><td class="dl5">w12</td></tr>
+                <tr><th scope="row">w20</th><td class="dl3">w8</td><td class="dl4">w10</td><td class="dl4">w10</td><td class="dl5">w12</td><td class="dl5">w12</td><td class="dl6">w20</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <h3 class="attr-list-head">Die Attribute im Einzelnen</h3>
       <div class="panel-list">
         <div class="panel-item">
           <h3 class="panel-title">Intelligenz</h3>
@@ -1821,7 +1893,7 @@ src="data:image/webp;base64,UklGRvQcAQBXRUJQVlA4WAoAAAAQAAAA3wEAKwMAQUxQSElPAAAB
         <p>Skree kann keine eigene Stimme erzeugen — wie alle Kenku ist sie auf das Nachahmen bereits gehörter Klänge beschränkt. Statt daran zu verzweifeln, machte sie ihre "Behinderung" zu ihrer Kunst: Sie webt gestohlene Stimmen, fremde Melodien und die Geräusche ganzer Städte zu Auftritten, bei denen niemand sagen kann, wie viel davon wirklich "sie" ist.</p>
 
         <div class="example-wheel-wrap">
-          <svg viewBox="0 0 660 660" role="img" aria-label="Fertigkeitenrad von Skree">
+          <svg viewBox="0 0 660 660" role="img" aria-label="Fertigkeitenrad von Skree: Intelligenz w8, Aufmerksamkeit w6, Agilität w4, Können w4, Körperkraft w4, Finesse w4, Geschicklichkeit w4, Koordination w4, Belastbarkeit w6, Seelenruhe w8, Charme w10, Empathie w8">
             <g>
               <polygon points="340.0,300.0 360.0,305.4 374.6,320.0 380.0,340.0 374.6,360.0 360.0,374.6 340.0,380.0 320.0,374.6 305.4,360.0 300.0,340.0 305.4,320.0 320.0,305.4" class="example-wheel-ring" />
               <polygon points="340.0,268.0 376.0,277.6 402.4,304.0 412.0,340.0 402.4,376.0 376.0,402.4 340.0,412.0 304.0,402.4 277.6,376.0 268.0,340.0 277.6,304.0 304.0,277.6" class="example-wheel-ring" />
@@ -1844,37 +1916,39 @@ src="data:image/webp;base64,UklGRvQcAQBXRUJQVlA4WAoAAAAQAAAA3wEAKwMAQUxQSElPAAAB
               <line x1="340" y1="340" x2="166.8" y2="240.0" class="example-wheel-spoke" />
               <line x1="340" y1="340" x2="240.0" y2="166.8" class="example-wheel-spoke" />
             </g>
-            <polygon points="340.0,204.0 408.0,222.2 430.1,288.0 412.0,340.0 374.6,360.0 376.0,402.4 340.0,444.0 288.0,430.1 277.6,376.0 204.0,340.0 194.5,256.0 256.0,194.5" class="example-wheel-fill" />
-            <circle cx="340.0" cy="204.0" r="5" class="example-wheel-dot" />
-            <circle cx="408.0" cy="222.2" r="5" class="example-wheel-dot" />
-            <circle cx="430.1" cy="288.0" r="5" class="example-wheel-dot" />
-            <circle cx="412.0" cy="340.0" r="5" class="example-wheel-dot" />
+            <polygon points="340.0,236.0 376.0,277.6 374.6,320.0 380.0,340.0 374.6,360.0 360.0,374.6 340.0,380.0 320.0,374.6 277.6,376.0 236.0,340.0 222.2,272.0 288.0,249.9" class="example-wheel-fill" />
+            <circle cx="340.0" cy="236.0" r="5" class="example-wheel-dot" />
+            <circle cx="376.0" cy="277.6" r="5" class="example-wheel-dot" />
+            <circle cx="374.6" cy="320.0" r="5" class="example-wheel-dot" />
+            <circle cx="380.0" cy="340.0" r="5" class="example-wheel-dot" />
             <circle cx="374.6" cy="360.0" r="5" class="example-wheel-dot" />
-            <circle cx="376.0" cy="402.4" r="5" class="example-wheel-dot" />
-            <circle cx="340.0" cy="444.0" r="5" class="example-wheel-dot" />
-            <circle cx="288.0" cy="430.1" r="5" class="example-wheel-dot" />
+            <circle cx="360.0" cy="374.6" r="5" class="example-wheel-dot" />
+            <circle cx="340.0" cy="380.0" r="5" class="example-wheel-dot" />
+            <circle cx="320.0" cy="374.6" r="5" class="example-wheel-dot" />
             <circle cx="277.6" cy="376.0" r="5" class="example-wheel-dot" />
-            <circle cx="204.0" cy="340.0" r="5" class="example-wheel-dot" />
-            <circle cx="194.5" cy="256.0" r="5" class="example-wheel-dot" />
-            <circle cx="256.0" cy="194.5" r="5" class="example-wheel-dot" />
+            <circle cx="236.0" cy="340.0" r="5" class="example-wheel-dot" />
+            <circle cx="222.2" cy="272.0" r="5" class="example-wheel-dot" />
+            <circle cx="288.0" cy="249.9" r="5" class="example-wheel-dot" />
             <g>
-              <text x="340.0" y="96.0" class="example-wheel-axislabel" text-anchor="middle">Intelligenz (w10)</text>
-              <text x="462.0" y="128.7" class="example-wheel-axislabel" text-anchor="start">Aufmerksamkeit (w10)</text>
-              <text x="551.3" y="218.0" class="example-wheel-axislabel" text-anchor="start">Agilität (w8)</text>
-              <text x="584.0" y="340.0" class="example-wheel-axislabel" text-anchor="start">Können (w6)</text>
+              <text x="340.0" y="96.0" class="example-wheel-axislabel" text-anchor="middle">Intelligenz (w8)</text>
+              <text x="462.0" y="128.7" class="example-wheel-axislabel" text-anchor="start">Aufmerksamkeit (w6)</text>
+              <text x="551.3" y="218.0" class="example-wheel-axislabel" text-anchor="start">Agilität (w4)</text>
+              <text x="584.0" y="340.0" class="example-wheel-axislabel" text-anchor="start">Können (w4)</text>
               <text x="551.3" y="462.0" class="example-wheel-axislabel" text-anchor="start">Körperkraft (w4)</text>
-              <text x="462.0" y="551.3" class="example-wheel-axislabel" text-anchor="start">Finesse (w6)</text>
-              <text x="340.0" y="584.0" class="example-wheel-axislabel" text-anchor="middle">Geschicklichkeit (w8)</text>
-              <text x="218.0" y="551.3" class="example-wheel-axislabel" text-anchor="end">Koordination (w8)</text>
+              <text x="462.0" y="551.3" class="example-wheel-axislabel" text-anchor="start">Finesse (w4)</text>
+              <text x="340.0" y="584.0" class="example-wheel-axislabel" text-anchor="middle">Geschicklichkeit (w4)</text>
+              <text x="218.0" y="551.3" class="example-wheel-axislabel" text-anchor="end">Koordination (w4)</text>
               <text x="128.7" y="462.0" class="example-wheel-axislabel" text-anchor="end">Belastbarkeit (w6)</text>
-              <text x="96.0" y="340.0" class="example-wheel-axislabel" text-anchor="end">Seelenruhe (w10)</text>
-              <text x="128.7" y="218.0" class="example-wheel-axislabel" text-anchor="end">Charme (w12)</text>
-              <text x="218.0" y="128.7" class="example-wheel-axislabel" text-anchor="end">Empathie (w12)</text>
+              <text x="96.0" y="340.0" class="example-wheel-axislabel" text-anchor="end">Seelenruhe (w8)</text>
+              <text x="128.7" y="218.0" class="example-wheel-axislabel" text-anchor="end">Charme (w10)</text>
+              <text x="218.0" y="128.7" class="example-wheel-axislabel" text-anchor="end">Empathie (w8)</text>
             </g>
           </svg>
           <div class="example-wheel-caption">Fertigkeitenrad, Kern (w4) bis Rand (w20) — Skrees Werte sind eingezeichnet</div>
         </div>
 
+        <p class="subclass-label">Attribute</p>
+        <p>Skrees 6 freie Punkte gehen in Charme (w10, 3 Punkte), Intelligenz (w8, 2 Punkte) und Belastbarkeit (w6, 1 Punkt), alles andere bleibt bei w4. Bei den Nebenattributen wird abgerundet: Charme w10 und Intelligenz w8 ergeben für Empathie einen w8, Belastbarkeit w6 und Charme w10 für Seelenruhe ebenfalls einen w8.</p>
         <p class="pair-option">Lebenswert 18 · Ausweichwert 13</p>
 
         <p class="subclass-label">Gewählte Fertigkeiten</p>
@@ -1970,7 +2044,8 @@ src="data:image/webp;base64,UklGRvQcAQBXRUJQVlA4WAoAAAAQAAAA3wEAKwMAQUxQSElPAAAB
   const ABBR = ['Int', 'Agi', 'KK', 'Ges', 'Bel', 'Cha'];
   const SHEET_WERTE = ['werteIntelligenz', 'werteAgilitaet', 'werteKoerperkraft', 'werteGeschicklichkeit', 'werteBelastbarkeit', 'werteCharme'];
   const DERIVED = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]];
-  const POINTS = 10;
+  // 12 Attributspunkte: 6 stecken fest als w4 in den Hauptattributen, 6 sind frei
+  const POINTS = 6;
 
   // ---------- Nachschlagen
   const RACE_BY_V = {};
@@ -2012,7 +2087,8 @@ src="data:image/webp;base64,UklGRvQcAQBXRUJQVlA4WAoAAAAQAAAA3wEAKwMAQUxQSElPAAAB
     return n;
   }
   const die = L => DICE[L - 1] || '–';
-  const derived = (a, b) => Math.round((a + b) / 2);
+  // Nebenattribut = Durchschnitt der beiden Nachbarn, abgerundet (w10 + w8 = w8, w10 + w10 = w10)
+  const derived = (a, b) => Math.floor((a + b) / 2);
   const smooth = () => (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth';
   const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 
@@ -2029,6 +2105,7 @@ src="data:image/webp;base64,UklGRvQcAQBXRUJQVlA4WAoAAAAQAAAA3wEAKwMAQUxQSElPAAAB
              attr: [1, 1, 1, 1, 1, 1], feats: [], extraTrick: '', boni: [], mali: [],
              gearStyle: '', gearExtra: '', name: '', alter: '', heimat: '', geschichte: '', profil: '' };
   }
+  let attrReset = false;
   function load(){
     const f = fresh();
     let s = null;
@@ -2045,8 +2122,10 @@ src="data:image/webp;base64,UklGRvQcAQBXRUJQVlA4WAoAAAAQAAAA3wEAKwMAQUxQSElPAAAB
       });
     }
     ['feind', 'gelaende', 'gearExtra', 'name', 'alter', 'heimat', 'geschichte', 'profil'].forEach(k => { f[k] = str(s[k]); });
-    if (Array.isArray(s.attr) && s.attr.length === 6 && s.attr.every(x => Number.isInteger(x) && x >= 1 && x <= 6)
-        && s.attr.reduce((a, b) => a + b, 0) - 6 <= POINTS) f.attr = s.attr.slice();
+    if (Array.isArray(s.attr) && s.attr.length === 6 && s.attr.every(x => Number.isInteger(x) && x >= 1 && x <= 6)){
+      if (s.attr.reduce((a, b) => a + b, 0) - 6 <= POINTS) f.attr = s.attr.slice();
+      else attrReset = true;   // Stand aus der Zeit mit 10 freien Punkten
+    }
     f.feats = (Array.isArray(s.feats) ? s.feats : []).filter((n, i, a) => FEAT[n] && a.indexOf(n) === i).slice(0, 2);
     if (D.cantrips[s.extraTrick]) f.extraTrick = s.extraTrick;
     const used = {};
@@ -2545,7 +2624,9 @@ src="data:image/webp;base64,UklGRvQcAQBXRUJQVlA4WAoAAAAQAAAA3wEAKwMAQUxQSElPAAAB
   }
   BUILD.attribute = function(p, st){
     head(p, st);
-    lede(p, 'Jedes Hauptattribut beginnt bei w4. Du verteilst 10 Punkte: Jeder Punkt hebt ein Attribut um eine Würfelstufe, höchstens bis w20. Die Nebenattribute ergeben sich daraus von selbst.');
+    lede(p, 'Du hast 12 Attributspunkte. 6 davon sind schon vergeben, denn jedes Hauptattribut startet bei w4. Die übrigen 6 verteilst du selbst: Jeder Punkt hebt ein Attribut um eine Würfelstufe, höchstens bis w20.');
+    const resetNote = attrReset ? h('p', { class: 'wz-note wz-attr-reset', role: 'status' }, 'Die Regel hat sich geändert: Es gibt jetzt 6 freie Punkte statt 10. Deine alte Verteilung passt nicht mehr, deshalb stehen alle Attribute wieder auf w4.') : null;
+    if (resetNote) p.appendChild(resetNote);
     const wrap = h('div', { class: 'wz-attr-wrap' });
     const main = h('div', { class: 'wz-attr-main' });
     const pts = h('div', { class: 'wz-points' });
@@ -2578,7 +2659,8 @@ src="data:image/webp;base64,UklGRvQcAQBXRUJQVlA4WAoAAAAQAAAA3wEAKwMAQUxQSElPAAAB
       main.appendChild(row);
       return db;
     });
-    const der = h('div', { class: 'wz-derived' }, [h('h4', null, 'Nebenattribute')]);
+    const der = h('div', { class: 'wz-derived' }, [h('h4', null, 'Nebenattribute'),
+      h('p', { class: 'wz-der-rule' }, 'Jedes ist der Durchschnitt seiner beiden Nachbarn, abgerundet: w10 und w10 ergeben w10, w10 und w8 nur w8.')]);
     const derEls = D.attrs.slice(6).map((a, j) => {
       const v = h('em');
       der.appendChild(h('div', { class: 'wz-der' }, [h('b', null, [a.name, v]), h('span', null, 'aus ' + a.from.replace(' + ', ' und '))]));
@@ -2595,6 +2677,7 @@ src="data:image/webp;base64,UklGRvQcAQBXRUJQVlA4WAoAAAAQAAAA3wEAKwMAQUxQSElPAAAB
     function setLevel(i, L){
       const cost = L - S.attr[i];
       if (cost > pointsLeft() || L < 1 || L > 6) return;
+      if (resetNote){ attrReset = false; resetNote.hidden = true; }
       S.attr[i] = L; save(); refresh();
     }
     function keyNav(e, i){

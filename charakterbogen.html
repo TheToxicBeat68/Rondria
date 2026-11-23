@@ -1027,6 +1027,35 @@ footer.editor-note{max-width:640px;padding-top:2.3rem;background:url("data:image
   .cb-h2{font-size:1.6rem}
   .cb-head .name-field input{font-size:1.8rem}
 }
+
+.ps{margin:0 0 .75rem}
+.ps-field{position:relative}
+.ps-icon{position:absolute;left:.65rem;top:50%;width:1.05rem;height:1.05rem;margin-top:-.525rem;color:var(--ink-faint);pointer-events:none}
+.ps-icon svg{display:block;width:100%;height:100%}
+.ps-input{box-sizing:border-box;width:100%;height:2.6rem;margin:0;padding:0 2.5rem 0 2.25rem;font-family:inherit;font-size:max(16px,1rem);color:var(--ink);background-color:rgba(var(--rgb-hi),.62);border:1px solid rgba(var(--rgb-ink2),.36);border-radius:2px;-webkit-appearance:none;appearance:none}
+.ps-input::placeholder{color:var(--ink-faint);opacity:1;font-style:italic}
+.ps-input::-webkit-search-cancel-button,.ps-input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.ps-input:focus{outline:none;border-color:var(--rubric);box-shadow:0 0 0 2px rgba(var(--rgb-rub),.15)}
+.ps-clear{position:absolute;right:.2rem;top:50%;width:2.2rem;height:2.2rem;margin-top:-1.1rem;padding:0;border:0;border-radius:2px;background:none;color:var(--ink-dim);font-size:1.4rem;line-height:1;cursor:pointer}
+.ps-clear:hover{color:var(--rubric)}
+.ps-clear:focus-visible{outline:2px solid var(--rubric);outline-offset:-2px}
+.ps-clear[hidden],.ps-hits[hidden]{display:none}
+.ps-hits{list-style:none;margin:.35rem 0 0;padding:0;border:1px solid rgba(var(--rgb-ink2),.22);border-radius:2px;background-color:rgba(var(--rgb-hi),.5)}
+.ps-hits li{margin:0;padding:0}
+.ps-hits li + li{border-top:1px solid rgba(var(--rgb-ink2),.14)}
+.ps-hit{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.9rem;align-items:center;width:100%;margin:0;padding:.5rem .7rem;text-align:left;background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+.ps-hit:hover{background-color:rgba(var(--rgb-rub),.06)}
+.ps-hit:focus-visible{outline:2px solid var(--rubric);outline-offset:-2px;background-color:rgba(var(--rgb-rub),.06)}
+.ps-name{grid-column:1;font-family:var(--font-display);font-weight:600;font-size:1.04rem;line-height:1.3;color:var(--entry)}
+.ps-name mark{background:none;color:var(--rubric);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.ps-meta{grid-column:1;font-size:.92rem;line-height:1.35;color:var(--ink-dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ps-plus{grid-column:2;grid-row:1 / span 2;font-family:var(--font-display);font-weight:700;font-size:1.35rem;line-height:1;color:var(--rubric)}
+.ps-have .ps-name{color:var(--ink-dim)}
+.ps-have .ps-plus{color:var(--ink-faint)}
+.ps-own .ps-name{font-style:italic}
+.ps-note{margin:.35rem 0 0;font-size:.92rem;font-style:italic;color:var(--ink-faint)}
+.ps-note:empty{display:none}
+@media print{.ps{display:none!important}}
 </style>
 </head>
 <body>
@@ -1209,7 +1238,7 @@ footer.editor-note{max-width:640px;padding-top:2.3rem;background:url("data:image
       </div>
       <details class="attr-help">
         <summary>Was die Attribute bedeuten</summary>
-        <p class="attr-lede">Bei der Erstellung verteilst du 10 Punkte auf die sechs Hauptattribute. Aus je zwei benachbarten bilden sich die sechs Nebenattribute.</p>
+        <p class="attr-lede">Jeder Charakter hat 12 Attributspunkte. 6 davon sind schon vergeben, denn jedes Hauptattribut startet bei w4, die übrigen 6 verteilst du frei. Jedes Nebenattribut ist der Durchschnitt seiner beiden benachbarten Hauptattribute, abgerundet: w10 und w10 ergeben w10, w10 und w8 nur w8.</p>
         <dl>
           <div><dt>Intelligenz</dt><dd>Legt fest, wie schlau euer Charakter ist und wie einfach er neue Sachen lernen kann. Wichtig für das Angreifen von Magiern oder Druiden.</dd></div>
           <div><dt>Agilität</dt><dd>Legt fest, wie gut euer Charakter im Ausweichen ist und wie beweglich ihr seid.</dd></div>
@@ -1668,7 +1697,7 @@ footer.editor-note{max-width:640px;padding-top:2.3rem;background:url("data:image
         return Math.min(6, Math.max(0, n));
       }
       function derivedIndex(a, b){
-        return (a > 0 && b > 0) ? Math.round((a + b) / 2) : 0;
+        return (a > 0 && b > 0) ? Math.floor((a + b) / 2) : 0;
       }
       const werteInputs = {
         int: document.querySelector('[data-field="werteIntelligenz"]'),
@@ -3098,7 +3127,7 @@ footer.editor-note{max-width:640px;padding-top:2.3rem;background:url("data:image
       const werteList = document.querySelector('.werte-block .werte-list');
       werteList.insertAdjacentElement('afterend', el('div', { class: 'attr-derived' }, [
         el('div', { class: 'section-label', role: 'heading', 'aria-level': '3' }, 'Nebenattribute'),
-        el('p', { class: 'werte-hint' }, 'Ergeben sich aus ihren beiden Nachbarn.'),
+        el('p', { class: 'werte-hint' }, 'Durchschnitt der beiden Nachbarn, abgerundet: w10 und w8 ergeben w8.'),
         derList,
       ]));
       function refreshAttrUI(){
@@ -3210,6 +3239,125 @@ footer.editor-note{max-width:640px;padding-top:2.3rem;background:url("data:image
       updateNav();
       refreshAttrUI();
       syncGeldHg();
+
+
+      // ---------- Suche in den Auswahllisten (v4) ----------
+      const PS_HINT = { zaubertricks: 'Zaubertrick suchen …', zauber: 'Zauber suchen …', fertigkeiten: 'Fertigkeit suchen …',
+        bonimali: 'Bonus oder Malus suchen …', ausruestung: 'Gegenstand suchen …', status: 'Statuseffekt suchen …' };
+      const PS_MAX = 8, ps = {};
+      const PS_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.7 12.7 17.2 17.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      // für den Vergleich: klein, ohne Akzente/Umlautpunkte, ß = ss
+      function psNorm(s){ return String(s || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+      // für die Markierung: Zeichen für Zeichen, damit die Stellen im Namen gleich bleiben
+      function psChars(s){ return Array.from(String(s)).map(c => c.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').charAt(0) || c).join(''); }
+      function psMark(name, rawWords){
+        const low = psChars(name);
+        let at = -1, len = 0;
+        rawWords.forEach(w => { const wc = psChars(w), i = low.indexOf(wc); if (wc && i >= 0 && (at < 0 || i < at)){ at = i; len = wc.length; } });
+        if (at < 0) return [name];
+        return [name.slice(0, at), el('mark', null, name.slice(at, at + len)), name.slice(at + len)];
+      }
+      function psItems(key){
+        const sel = pkUi[key].select, data = pickerConfigs[key].data, have = {};
+        (pickerState[key] || []).forEach(t => { have[psNorm(entryName(t))] = true; });
+        const out = [];
+        Array.from(sel.options).forEach(o => {
+          if (!o.value || o.value === '__custom__' || o.disabled) return;
+          const item = data[parseInt(o.value, 10)];
+          if (!item) return;
+          const grp = o.parentNode && o.parentNode.tagName === 'OPTGROUP' ? o.parentNode.label.split(' · ')[0] : '';
+          const name = o.textContent, eff = item.effect || '';
+          out.push({ v: o.value, name: name, effect: eff, group: grp, n: psNorm(name), h: psNorm(name + ' ' + eff + ' ' + grp), have: !!have[psNorm(item.name)] });
+        });
+        return out;
+      }
+      function psFind(key, q){
+        const words = psNorm(q).split(/\s+/).filter(Boolean);
+        if (!words.length) return [];
+        return psItems(key).filter(it => words.every(w => it.h.indexOf(w) >= 0)).map(it => {
+          const i = it.n.indexOf(words[0]);
+          it.score = i === 0 ? 0 : i > 0 && /[^a-z0-9]/.test(it.n.charAt(i - 1)) ? 1 : i > 0 ? 2 : 3;   // Namensanfang, Wortanfang, im Namen, nur in der Beschreibung
+          return it;
+        }).sort((a, b) => a.score - b.score || a.name.localeCompare(b.name, 'de'));
+      }
+      function psHit(cls, label, nameKids, meta){
+        return el('li', null, el('button', { type: 'button', class: 'ps-hit' + cls, 'aria-label': label }, [
+          el('span', { class: 'ps-name' }, nameKids),
+          el('span', { class: 'ps-meta' }, meta),
+          el('span', { class: 'ps-plus', 'aria-hidden': 'true' }, '+')
+        ]));
+      }
+      function psRender(key){
+        const ui = ps[key], raw = ui.input.value.trim();
+        ui.clear.hidden = !ui.input.value;
+        ui.list.innerHTML = '';
+        if (!raw){ ui.list.hidden = true; ui.note.textContent = ''; return; }
+        const hits = psFind(key, raw), rawWords = raw.split(/\s+/);
+        hits.slice(0, PS_MAX).forEach(h => {
+          const meta = [h.have ? 'schon eingetragen' : '', h.group, h.effect].filter(Boolean).join(' · ');
+          const li = psHit(h.have ? ' ps-have' : '', h.name + ' hinzufügen' + (meta ? ': ' + meta : ''), psMark(h.name, rawWords), meta);
+          li.firstChild.dataset.v = h.v;
+          ui.list.appendChild(li);
+        });
+        if (!hits.length){
+          const li = psHit(' ps-own', '„' + raw + '“ als eigenen Eintrag hinzufügen', '„' + raw + '“', 'Steht nicht in der Liste – als eigenen Eintrag übernehmen');
+          li.firstChild.dataset.own = '1';
+          ui.list.appendChild(li);
+        }
+        ui.list.hidden = false;
+        ui.note.textContent = !hits.length ? 'Nichts gefunden.'
+          : hits.length > PS_MAX ? hits.length + ' Treffer, die ersten ' + PS_MAX + ' stehen hier – genauer suchen.'
+          : hits.length === 1 ? '1 Treffer' : hits.length + ' Treffer';
+      }
+      function psAdd(key, btn){
+        const ui = ps[key], sel = pkUi[key].select, block = pkUi[key].block;
+        if (btn.dataset.own){
+          sel.value = '__custom__';
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+          block.querySelector('.picker-custom').value = ui.input.value.trim();
+        } else {
+          sel.value = btn.dataset.v;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        block.querySelector('.picker-add-btn').click();           // derselbe Weg wie von Hand: Einsätze, Vorrat, Bilanz greifen
+        sel.value = '';
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+        ui.input.value = '';
+        psRender(key);
+        ui.input.focus();
+      }
+      Object.keys(pickerConfigs).forEach(key => {
+        const pk = pkUi[key];
+        if (!pk) return;
+        const id = 'ps-' + key, hint = PS_HINT[key] || 'Suchen …';
+        const input = el('input', { type: 'search', class: 'ps-input', id: id, placeholder: hint, 'aria-label': hint.replace(' …', ''),
+          'aria-controls': id + '-hits', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search' });
+        const clear = el('button', { type: 'button', class: 'ps-clear', 'aria-label': 'Suche leeren', hidden: 'hidden' }, '×');
+        const icon = el('span', { class: 'ps-icon' });
+        icon.innerHTML = PS_ICON;
+        const list = el('ul', { class: 'ps-hits', id: id + '-hits', hidden: 'hidden' });
+        const note = el('p', { class: 'ps-note', 'aria-live': 'polite' });
+        pk.panel.insertBefore(el('div', { class: 'ps' }, [el('div', { class: 'ps-field' }, [icon, input, clear]), list, note]), pk.panel.firstChild);
+        ps[key] = { input: input, clear: clear, list: list, note: note };
+        input.addEventListener('input', () => psRender(key));
+        input.addEventListener('keydown', e => {
+          const first = list.querySelector('.ps-hit');
+          if (e.key === 'Enter'){ e.preventDefault(); if (first) psAdd(key, first); }
+          else if (e.key === 'ArrowDown' && first){ e.preventDefault(); first.focus(); }
+          else if (e.key === 'Escape' && input.value){ e.preventDefault(); input.value = ''; psRender(key); }
+        });
+        list.addEventListener('click', e => { const b = e.target.closest('.ps-hit'); if (b) psAdd(key, b); });
+        list.addEventListener('keydown', e => {
+          const b = e.target.closest('.ps-hit');
+          if (!b) return;
+          const all = Array.from(list.querySelectorAll('.ps-hit')), i = all.indexOf(b);
+          if (e.key === 'ArrowDown' && i < all.length - 1){ e.preventDefault(); all[i + 1].focus(); }
+          else if (e.key === 'ArrowUp'){ e.preventDefault(); (i > 0 ? all[i - 1] : input).focus(); }
+          else if (e.key === 'Escape'){ e.preventDefault(); input.focus(); }
+        });
+        clear.addEventListener('click', () => { input.value = ''; psRender(key); input.focus(); });
+        pk.tog.addEventListener('click', () => { if (pkOpen[key]) input.focus(); });   // „+ Hinzufügen“ springt gleich in die Suche
+      });
 
       autoLoadOnStart();
       updateWheelFromWerte();
