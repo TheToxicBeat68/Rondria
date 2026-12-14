@@ -907,12 +907,18 @@ footer.editor-note{max-width:640px;padding-top:2.3rem;background:url("data:image
 .cb-info-wrap{margin:.3rem 0 1.5rem}
 
 /* Lebenswert, Ausweichwert, Geld */
-.stat-strip{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:0;padding:0;margin:0 0 1.7rem}
+.stat-strip{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.5fr);gap:0;padding:0;margin:0 0 1.7rem}
 .stat-strip .stat-field{flex-direction:column;align-items:center;justify-content:flex-start;gap:.2rem;padding:.7rem .6rem .75rem;text-align:center;min-width:0}
 .stat-strip .stat-field + .stat-field{border-left:1px solid rgba(var(--rgb-ink),.2)}
 .stat-strip .stat-field > label{font-family:var(--font-display);font-weight:600;font-size:1.02rem;color:var(--ink-dim)}
 .stat-strip .stat-field input{box-sizing:border-box;width:100%;max-width:9.5rem;text-align:center;font-family:var(--font-display);font-weight:700;font-size:1.75rem;line-height:1.2;padding:0 .2rem;border-bottom:1px solid rgba(var(--rgb-ink),.32)}
-.stat-strip .stat-field:last-child input{font-size:1.4rem;padding-top:.2rem}
+.stat-strip .stat-geld .geld-row{display:flex;justify-content:center;gap:.55rem;width:100%}
+.stat-strip .stat-geld .geld-cell{display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:0}
+.stat-strip .stat-geld input{width:3.6rem;max-width:none;font-size:1.45rem;padding-top:.15rem}
+.stat-strip .stat-geld small{margin-top:.12rem;font-size:.86rem;line-height:1.1;font-variant-caps:all-small-caps;letter-spacing:.05em;color:var(--ink-faint)}
+.stat-strip .stat-geld .geld-g small{color:#a07a1c}
+.stat-strip .stat-geld .geld-s small{color:#7d8589}
+.stat-strip .stat-geld .geld-k small{color:#a4593a}
 .stat-strip .stat-field.stat-life input{width:3.7rem;max-width:none;font-size:1.95rem}
 .stat-strip .stat-life .life-pair{gap:.45rem}
 .stat-strip .stat-life .life-sep{font-size:1.8rem}
@@ -1011,6 +1017,8 @@ footer.editor-note{max-width:640px;padding-top:2.3rem;background:url("data:image
   .stat-strip .stat-field.stat-life{grid-column:1/-1;border-bottom:1px solid rgba(var(--rgb-ink),.2)}
   .stat-strip .stat-field.stat-life + .stat-field{border-left:0}
   .stat-strip .stat-field input{font-size:1.5rem}
+  .stat-strip .stat-field.stat-geld{grid-column:1/-1;border-left:0;border-top:1px solid rgba(var(--rgb-ink),.2)}
+  .stat-strip .stat-geld input{font-size:1.4rem}
   .picker-list li.has-extra{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"text actions" "extra extra"}
   .pk-res,.pk-qty{justify-self:start}
   .cb-toast{bottom:.8rem}
@@ -1177,8 +1185,9 @@ footer.editor-note{max-width:640px;padding-top:2.3rem;background:url("data:image
     </details>
     <div class="stat-strip">
       <div class="stat-field stat-life" role="group" aria-labelledby="lbl-leben"><label id="lbl-leben" for="f-leben-akt">Lebenswert</label><div class="life-pair"><span class="life-cell"><input type="text" inputmode="numeric" autocomplete="off" id="f-leben-akt" data-field="lebenAktuell" aria-label="Momentane Leben"><small aria-hidden="true">momentan</small></span><span class="life-sep" aria-hidden="true">/</span><span class="life-cell"><input type="text" inputmode="numeric" autocomplete="off" id="f-leben-max" data-field="lebenswert" aria-label="Maximale Leben"><small aria-hidden="true">max</small></span></div></div>
-      <div class="stat-field"><label>Ausweichwert</label><input type="text" data-field="ausweichwert"></div>
-      <div class="stat-field"><label>Geld</label><input type="text" data-field="geldSkill"></div>
+      <div class="stat-field"><label for="f-ausweich">Ausweichwert</label><input type="text" id="f-ausweich" data-field="ausweichwert"></div>
+      <div class="stat-field"><label for="f-ruestung">Rüstung</label><input type="text" inputmode="numeric" autocomplete="off" id="f-ruestung" data-field="ruestung"></div>
+      <div class="stat-field stat-geld" role="group" aria-labelledby="lbl-geld"><label id="lbl-geld">Geld</label><div class="geld-row"><span class="geld-cell geld-g"><input type="text" inputmode="numeric" autocomplete="off" data-field="geldGold" aria-label="Gold"><small aria-hidden="true">Gold</small></span><span class="geld-cell geld-s"><input type="text" inputmode="numeric" autocomplete="off" data-field="geldSilber" aria-label="Silber"><small aria-hidden="true">Silber</small></span><span class="geld-cell geld-k"><input type="text" inputmode="numeric" autocomplete="off" data-field="geldKupfer" aria-label="Kupfer"><small aria-hidden="true">Kupfer</small></span></div><input type="hidden" data-field="geldSkill"></div>
     </div>
     <div class="picker-block" data-picker-block="status">
       <div class="section-label">Statuseffekte</div>
@@ -3163,6 +3172,30 @@ footer.editor-note{max-width:640px;padding-top:2.3rem;background:url("data:image
       }
       function syncGeldHg(){ if (geldHgField) geldHgField.classList.toggle('cb-hide', !geldHg.value.trim()); }
 
+      // Altes einzelnes Geldfeld in Gold, Silber, Kupfer übernehmen
+      function migrateGeld(){
+        const alt = document.querySelector('[data-field="geldSkill"]');
+        const g = document.querySelector('[data-field="geldGold"]');
+        const sv = document.querySelector('[data-field="geldSilber"]');
+        const k = document.querySelector('[data-field="geldKupfer"]');
+        if (!alt || !g || !sv || !k) return;
+        const txt = alt.value.trim();
+        if (!txt || g.value || sv.value || k.value) return;
+        let found = false;
+        const re = /(\d+)\s*(gm|gold|g|silber|sm|s|kupfer|km|k)\b/gi;
+        let m;
+        while ((m = re.exec(txt))){
+          const c = m[2].toLowerCase()[0];
+          const t = c === 'g' ? g : c === 's' ? sv : k;
+          t.value = String((parseInt(t.value, 10) || 0) + parseInt(m[1], 10));
+          found = true;
+        }
+        if (!found){
+          g.value = txt; // reine Zahl oder unbekanntes Format: in Gold übernehmen, damit nichts verloren geht
+        }
+        alt.value = '';
+      }
+
       // ---------- Laden ----------
       function v3OnLoad(data){
         if (!v3Ready) return;
@@ -3175,6 +3208,7 @@ footer.editor-note{max-width:640px;padding-top:2.3rem;background:url("data:image
         Object.keys(pkOpen).forEach(k => { delete pkOpen[k]; });
         ['zauber', 'fertigkeiten', 'ausruestung'].forEach(k => renderPickerList(k));
         Object.keys(pickerConfigs).forEach(k => { pkWasEmpty[k] = false; syncAddPanel(k); });
+        migrateGeld();
         syncGeldHg();
         refreshAttrUI();
       }
